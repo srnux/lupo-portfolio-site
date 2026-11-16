@@ -9,7 +9,6 @@ import { useHideOnScroll } from "./hooks/useHideOnScroll";
 export default function App() {
   const [lang, setLang] = useState<Lang>("en");
   const [menuOpen, setMenuOpen] = useState(false);
-  const [galleryOpen, setGalleryOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
   const [lightbox, setLightbox] = useState<{ works: Work[]; index: number } | null>(null);
@@ -31,12 +30,6 @@ export default function App() {
     const target = ref.current;
     if (el && target) el.scrollTo({ top: target.offsetTop, behavior: "smooth" });
     setMenuOpen(false);
-  };
-
-  // Collapsing a long gallery would otherwise strand the reader far below it.
-  const toggleGallery = () => {
-    if (galleryOpen) goTo(s2);
-    setGalleryOpen(!galleryOpen);
   };
 
   const closeLightbox = useCallback(() => setLightbox(null), []);
@@ -93,14 +86,7 @@ export default function App() {
         </section>
 
         <section ref={s2} className="section gallery" aria-label={t.navGallery}>
-          <Gallery
-            works={WORKS}
-            expanded={galleryOpen}
-            moreLabel={t.more}
-            lessLabel={t.less}
-            onToggle={toggleGallery}
-            onOpen={(works, index) => setLightbox({ works, index })}
-          />
+          <Gallery works={WORKS} onOpen={(works, index) => setLightbox({ works, index })} />
         </section>
 
         <section ref={s4} className="section about" aria-labelledby="about-title">

@@ -319,8 +319,23 @@ button {
 .grid {
   display: grid;
   gap: 18px;
-  /* auto-fit collapses unused column slots so a short row still spans the full width. */
-  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  /* Four works per row on desktop, stepping down on narrower screens. */
+  grid-template-columns: repeat(4, 1fr);
+}
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 540px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .frame {
@@ -386,19 +401,6 @@ button {
 .frame:focus-visible .frame__title {
   opacity: 1;
   transform: none;
-}
-
-.more {
-  align-self: center;
-  font-size: 24px;
-  letter-spacing: 1px;
-  color: var(--bone);
-  padding: 4px 14px;
-  transition: color 200ms, letter-spacing 300ms;
-}
-.more:hover {
-  color: var(--ember);
-  letter-spacing: 4px;
 }
 
 /* About */

@@ -8,8 +8,6 @@ export const COPY = {
     aboutLead: "Illustrator and Cover Artist",
     download: "Portfolio",
     contact: "Contact",
-    more: "more",
-    less: "less",
     backToStart: "Back to start",
     menu: "Menu",
     close: "Close",
@@ -30,8 +28,6 @@ export const COPY = {
     aboutLead: "Illustrator und Coverkünstler",
     download: "Portfolio",
     contact: "Kontakt",
-    more: "mehr",
-    less: "weniger",
     backToStart: "Zurück zum Anfang",
     menu: "Menü",
     close: "Schließen",
@@ -65,8 +61,6 @@ export const SITE = {
 export type Work = {
   src: string;
   title: string;
-  /** Shown straight away; the rest appear once "more" is clicked. */
-  featured?: boolean;
   /** Landscape work: spans two grid columns instead of one portrait frame. */
   wide?: boolean;
   /** "contain" letterboxes the image inside its frame instead of cropping it. */
@@ -80,27 +74,25 @@ const img = (file: string) => `${import.meta.env.BASE_URL}images/${file}`;
 /**
  * Every work in the gallery, in display order.
  * - Move a line up or down to change its position on the site.
- * - `featured: true` marks the works shown before "more" is clicked
- *   (they keep their order from this list).
  * - A new image goes into public/images and needs a line here to appear.
  */
 export const WORKS: Work[] = [
-  { src: img("david.jpg"), title: "David", featured: true },
-  { src: img("death-claims-nike.jpg"), title: "Death claims Nike", featured: true },
-  { src: img("hades.jpg"), title: "Hades", featured: true },
-  { src: img("wanderer.jpg"), title: "Wanderer", featured: true, wide: true },
+  { src: img("bound-by-flesh-26-re.jpg"), title: "Bound by Flesh" },
+  { src: img("david.jpg"), title: "David" },
+  { src: img("death-claims-nike.jpg"), title: "Death claims Nike" },
+  { src: img("hades.jpg"), title: "Hades" },
+  { src: img("wanderer.jpg"), title: "Wanderer", wide: true },
   { src: img("cavalier-portrait.jpeg"), title: "Cavalier" },
   { src: img("poseidons-storm.jpg"), title: "Poseidon's Storm" },
-  { src: img("king-of-pisces.jpg"), title: "King of Pisces" },
-  { src: img("princess-of-autumn.jpg"), title: "Princess of Autumn" },
+  { src: img("another-land.jpg"), title: "Another Land" },
   { src: img("crimson.jpg"), title: "Crimson" },
-  { src: img("bound-by-flesh-26-re.jpg"), title: "Bound by Flesh" },
   { src: img("rider-of-the-night-re.jpg"), title: "Rider of the Night" },
   { src: img("first-trumpet-single-layer.jpg"), title: "The First Trumpet" },
   { src: img("dragonslayer.jpg"), title: "Dragonslayer" },
   { src: img("banished-illustration.jpg"), title: "Banished" },
   { src: img("banished-illustration-cover.jpg"), title: "Banished – Cover" },
-  { src: img("soulstree-concept.jpg"), title: "Soulstree" },
   { src: img("page-1.jpg"), title: "Bonfire" },
-  { src: img("another-land.jpg"), title: "Another Land" },
+  { src: img("princess-of-autumn.jpg"), title: "Princess of Autumn" },
+  { src: img("soulstree-concept.jpg"), title: "Soulstree" },
+  { src: img("king-of-pisces.jpg"), title: "King of Pisces" },
 ];
