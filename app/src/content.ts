@@ -102,4 +102,5 @@ export const WORKS: Work[] = [
   { src: img("banished-illustration-cover.jpg"), title: "Banished – Cover" },
   { src: img("soulstree-concept.jpg"), title: "Soulstree" },
   { src: img("page-1.jpg"), title: "Bonfire" },
+  { src: img("another-land.jpg"), title: "Another Land" },
 ];
