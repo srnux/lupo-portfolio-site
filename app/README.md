@@ -25,4 +25,4 @@ pnpm preview
 
 To add a work: drop the image in `public/images/` and add a line to `ILLUSTRATIONS` or `CONCEPTS` in `src/content.ts`.
 
-The footer "Portfolio" link downloads `public/lupo-portfolio.pdf`. Add that file, or change `SITE.portfolioFile`.
+The footer "Portfolio" link downloads `public/lupo-portfolio.pdf`. Replace that file to update the PDF, or change `SITE.portfolioFile`.
