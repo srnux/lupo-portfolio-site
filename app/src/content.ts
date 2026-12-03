@@ -90,10 +90,12 @@ export const WORKS: Work[] = [
   { src: img("rider-of-the-night-re.jpg"), title: "Rider of the Night" },
   { src: img("first-trumpet-single-layer.jpg"), title: "The First Trumpet" },
   { src: img("dragonslayer.jpg"), title: "Dragonslayer" },
+  { src: img("sorrowful.jpg"), title: "Sorrowful" },
   { src: img("banished-illustration.jpg"), title: "Banished" },
   { src: img("banished-illustration-cover.jpg"), title: "Banished – Cover" },
   { src: img("page-1.jpg"), title: "Bonfire" },
   { src: img("princess-of-autumn.jpg"), title: "Princess of Autumn" },
+  { src: img("the-cleansing.jpg"), title: "The Cleansing" },
   { src: img("soulstree-concept.jpg"), title: "Soulstree" },
   { src: img("king-of-pisces.jpg"), title: "King of Pisces" },
 ];
