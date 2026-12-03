@@ -55,6 +55,7 @@ export const SITE = {
   portfolioFile: `${import.meta.env.BASE_URL}lupo-portfolio.pdf`,
   heroVideo: `${import.meta.env.BASE_URL}images/timeline-1.mp4`,
   /** First frame of the hero video, shown while it loads. */
+  profileImage: `${import.meta.env.BASE_URL}images/profile.jpg`,
   heroPoster: `${import.meta.env.BASE_URL}images/timeline-1-poster.jpg`,
 };
 

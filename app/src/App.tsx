@@ -17,6 +17,7 @@ export default function App() {
   const s1 = useRef<HTMLElement>(null);
   const s2 = useRef<HTMLElement>(null);
   const s4 = useRef<HTMLElement>(null);
+  const aboutCopy = useRef<HTMLDivElement>(null);
 
   const t = COPY[lang];
   const barHidden = useHideOnScroll(scroller, () => setMenuOpen(false));
@@ -24,6 +25,26 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
+
+  // The portrait matches the height of the about text; CSS can't express that
+  // because the text's height depends on the width the portrait leaves it.
+  useEffect(() => {
+    const copy = aboutCopy.current;
+    const body = copy?.parentElement;
+    if (!copy || !body) return;
+    let frame = 0;
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        body.style.setProperty("--about-copy-h", `${copy.offsetHeight}px`);
+      });
+    });
+    observer.observe(copy);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, []);
 
   const goTo = (ref: RefObject<HTMLElement | null>) => {
     const el = scroller.current;
@@ -91,15 +112,18 @@ export default function App() {
 
         <section ref={s4} className="section about" aria-labelledby="about-title">
           <div className="about__body">
-            <h2 id="about-title" className="about__label">
-              {t.aboutTitle}
-            </h2>
-            <p className="about__lead">{t.aboutLead}</p>
-            <div className="about__text">
-              {t.aboutBody.split("\n\n").map((para) => (
-                <p key={para}>{para}</p>
-              ))}
+            <div ref={aboutCopy} className="about__copy">
+              <h2 id="about-title" className="about__label">
+                {t.aboutTitle}
+              </h2>
+              <p className="about__lead">{t.aboutLead}</p>
+              <div className="about__text">
+                {t.aboutBody.split("\n\n").map((para) => (
+                  <p key={para}>{para}</p>
+                ))}
+              </div>
             </div>
+            <img className="about__portrait" src={SITE.profileImage} alt="Portrait of Lupo" loading="lazy" />
           </div>
 
           <footer className="footer">
