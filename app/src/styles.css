@@ -552,6 +552,9 @@ button {
   cursor: var(--cursor);
 }
 .lightbox figure {
+  /* Above the nav zones, so a click on the work itself never pages. */
+  position: relative;
+  z-index: 1;
   margin: 0;
   display: flex;
   flex-direction: column;
@@ -597,15 +600,82 @@ button {
 .lightbox__close:hover {
   color: var(--ember);
 }
+/* Each nav button is a full-height zone along its side of the screen, so the
+   visitor need not aim for the arrow glyph itself. */
 .lightbox__nav {
-  top: 50%;
-  transform: translateY(-50%);
+  top: 0;
+  bottom: 0;
+  width: clamp(72px, 16vw, 300px);
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  background: transparent;
+  transition:
+    color 200ms,
+    background 300ms;
 }
 .lightbox__nav--prev {
-  left: 8px;
+  left: 0;
+  justify-content: flex-start;
 }
 .lightbox__nav--next {
-  right: 8px;
+  right: 0;
+  justify-content: flex-end;
+}
+.lightbox__nav--prev:hover {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05), transparent);
+}
+.lightbox__nav--next:hover {
+  background: linear-gradient(270deg, rgba(255, 255, 255, 0.05), transparent);
+}
+.lightbox__arrow {
+  display: block;
+  transition: transform 200ms var(--ease);
+}
+.lightbox__nav--prev:hover .lightbox__arrow {
+  transform: translateX(-4px);
+}
+.lightbox__nav--next:hover .lightbox__arrow {
+  transform: translateX(4px);
+}
+/* Tooltip pointing to the arrow keys; sits above the image if they overlap. */
+.lightbox__hint {
+  position: absolute;
+  z-index: 2;
+  top: calc(50% + 38px);
+  max-width: 13em;
+  padding: 6px 10px;
+  font-size: 14px;
+  line-height: 1.35;
+  letter-spacing: 0.6px;
+  white-space: normal;
+  color: var(--bone);
+  background: rgba(8, 6, 7, 0.9);
+  border: 1px solid var(--frame);
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition:
+    opacity 200ms,
+    transform 200ms var(--ease);
+}
+.lightbox__nav--prev .lightbox__hint {
+  left: 18px;
+  text-align: left;
+}
+.lightbox__nav--next .lightbox__hint {
+  right: 18px;
+  text-align: right;
+}
+.lightbox__nav:hover .lightbox__hint {
+  opacity: 1;
+  transform: none;
+  transition-delay: 350ms;
+}
+@media (hover: none) {
+  .lightbox__hint {
+    display: none;
+  }
 }
 .lightbox__close {
   top: 6px;
@@ -681,7 +751,11 @@ button {
   }
   .lightbox__nav {
     top: auto;
-    bottom: 10px;
-    transform: none;
+    bottom: 0;
+    width: 50%;
+    height: 72px;
+  }
+  .lightbox__hint {
+    display: none;
   }
 }

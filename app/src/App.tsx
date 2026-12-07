@@ -151,6 +151,7 @@ export default function App() {
           works={lightbox.works}
           index={lightbox.index}
           closeLabel={t.close}
+          keysHint={t.keysHint}
           author={SITE.author}
           onClose={closeLightbox}
           onIndex={setLightboxIndex}

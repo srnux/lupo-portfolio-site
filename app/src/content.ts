@@ -11,6 +11,7 @@ export const COPY = {
     backToStart: "Back to start",
     menu: "Menu",
     close: "Close",
+    keysHint: "Tip: use the ← / → keys to browse",
     rights: "All rights reserved.",
     heroLabel: "Illustration & Concept Art",
     heroTitle: "Characters with stories.\nWorlds to discover.",
@@ -31,6 +32,7 @@ export const COPY = {
     backToStart: "Zurück zum Anfang",
     menu: "Menü",
     close: "Schließen",
+    keysHint: "Tipp: mit den Tasten ← / → blättern",
     rights: "Alle Rechte vorbehalten.",
     // ENTWURF — Übersetzung des englischen Hero-Textes, bitte prüfen.
     heroLabel: "Illustration & Concept Art",
