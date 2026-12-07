@@ -51,12 +51,13 @@ Visitors can share a single gallery work as a link. Pasted into a chat app (What
   - `og:title` (work title, "· Lupo"), `og:description` (site tagline), `og:type=website`, `og:url`, and `og:image` with absolute URLs plus width and height, `twitter:card=summary_large_image`
   - the existing copyright, `tdm-reservation` and `robots noai, noimageai` meta tags
   - an instant redirect to `../?work=<slug>` (`<meta http-equiv="refresh">`, with a plain link as a fallback)
-- The site's absolute origin (`https://srnux.github.io/lupo-portfolio-site/`) lives in one constant, so moving to a custom domain later is a one-line change.
-- Shared links look like `https://srnux.github.io/lupo-portfolio-site/w/sorrowful.html`.
+- The site's absolute origin, `https://lupoart.de/` (the custom domain set in the GitHub Pages settings), lives in one constant. The `srnux.github.io/lupo-portfolio-site/` address redirects there, so previews and shared links always use lupoart.de.
+- Shared links look like `https://lupoart.de/w/sorrowful.html`.
 
 ## Left to the builder
 
 - How the plugin reads the work list. `content.ts` uses `import.meta.env.BASE_URL`, which isn't available in the Vite config. You could split the plain data (filename, title) into its own module, or load it through Vite.
 - Where the share button sits in the caption and how it looks, consistent with the existing lightbox styling.
 - How long the "Link copied" confirmation shows.
+- Update the README's "Live site" line to https://lupoart.de/ (it still names the github.io address).
 - Verification: build, open a stub locally and confirm it redirects to the right work, and check a generated stub's tags in a preview debugger after deploy.
