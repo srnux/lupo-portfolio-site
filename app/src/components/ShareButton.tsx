@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { shareLink } from "../share";
 
 type Props = {
@@ -21,6 +21,13 @@ const COPIED_MS = 2000;
 export function ShareButton({ url, title, label, copiedLabel, copyLabel }: Props) {
   const [copied, setCopied] = useState(false);
   const [manual, setManual] = useState(false);
+  const linkField = useRef<HTMLInputElement>(null);
+
+  // Focus and select the link once, when the field appears; select() focuses
+  // too, and unlike autoFocus/onFocus it works when the window lacks focus.
+  useEffect(() => {
+    if (manual) linkField.current?.select();
+  }, [manual]);
 
   useEffect(() => {
     if (!copied) return;
@@ -46,9 +53,7 @@ export function ShareButton({ url, title, label, copiedLabel, copyLabel }: Props
           readOnly
           value={url}
           aria-label={copyLabel}
-          // Focus and select on mount; select() focuses too, and unlike onFocus
-          // it doesn't depend on the window having focus.
-          ref={(el) => el?.select()}
+          ref={linkField}
           onClick={(e) => e.currentTarget.select()}
         />
       )}
