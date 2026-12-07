@@ -5,13 +5,23 @@ import { Gallery } from "./components/Gallery";
 import { Header } from "./components/Header";
 import { Lightbox } from "./components/Lightbox";
 import { useHideOnScroll } from "./hooks/useHideOnScroll";
+import { readWorkParam, withWorkParam } from "./share";
+
+type LightboxState = { works: Work[]; index: number } | null;
+
+/** Opens the lightbox straight away when the page was loaded with a known ?work=<slug>. */
+function lightboxFromUrl(): LightboxState {
+  const slug = readWorkParam(window.location.search);
+  const index = slug ? WORKS.findIndex((w) => w.slug === slug) : -1;
+  return index >= 0 ? { works: WORKS, index } : null;
+}
 
 export default function App() {
   const [lang, setLang] = useState<Lang>("en");
   const [menuOpen, setMenuOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
-  const [lightbox, setLightbox] = useState<{ works: Work[]; index: number } | null>(null);
+  const [lightbox, setLightbox] = useState<LightboxState>(lightboxFromUrl);
 
   const scroller = useRef<HTMLDivElement>(null);
   const s1 = useRef<HTMLElement>(null);
@@ -52,6 +62,14 @@ export default function App() {
     if (el && target) el.scrollTo({ top: target.offsetTop, behavior: "smooth" });
     setMenuOpen(false);
   };
+
+  // Keep ?work= in step with the open work, so the address bar always links to it.
+  const openSlug = lightbox ? lightbox.works[lightbox.index]?.slug ?? null : null;
+  useEffect(() => {
+    const next = withWorkParam(window.location.href, openSlug);
+    const current = window.location.pathname + window.location.search + window.location.hash;
+    if (next !== current) window.history.replaceState(window.history.state, "", next);
+  }, [openSlug]);
 
   const closeLightbox = useCallback(() => setLightbox(null), []);
   const setLightboxIndex = useCallback(
@@ -152,6 +170,9 @@ export default function App() {
           index={lightbox.index}
           closeLabel={t.close}
           keysHint={t.keysHint}
+          shareLabel={t.share}
+          copiedLabel={t.linkCopied}
+          copyLabel={t.copyLink}
           author={SITE.author}
           onClose={closeLightbox}
           onIndex={setLightboxIndex}

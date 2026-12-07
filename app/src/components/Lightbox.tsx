@@ -1,5 +1,7 @@
 import { useEffect } from "react";
 import type { Work } from "../content";
+import { shareUrl } from "../share";
+import { ShareButton } from "./ShareButton";
 
 type Props = {
   works: Work[];
@@ -7,13 +9,27 @@ type Props = {
   closeLabel: string;
   /** Tooltip on the nav zones, pointing visitors to the arrow keys. */
   keysHint: string;
+  shareLabel: string;
+  copiedLabel: string;
+  copyLabel: string;
   author: string;
   onClose: () => void;
   onIndex: (index: number) => void;
 };
 
 /** Full-screen viewer for a single work. Esc closes, arrow keys step through. */
-export function Lightbox({ works, index, closeLabel, keysHint, author, onClose, onIndex }: Props) {
+export function Lightbox({
+  works,
+  index,
+  closeLabel,
+  keysHint,
+  shareLabel,
+  copiedLabel,
+  copyLabel,
+  author,
+  onClose,
+  onIndex,
+}: Props) {
   const work = works[index];
   const count = works.length;
   const prev = () => onIndex((index - 1 + count) % count);
@@ -21,6 +37,8 @@ export function Lightbox({ works, index, closeLabel, keysHint, author, onClose, 
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // Arrow keys inside the share-link field move its cursor, not the gallery.
+      if (e.target instanceof HTMLInputElement && e.key !== "Escape") return;
       if (e.key === "Escape") onClose();
       else if (e.key === "ArrowLeft") onIndex((index - 1 + count) % count);
       else if (e.key === "ArrowRight") onIndex((index + 1) % count);
@@ -46,6 +64,14 @@ export function Lightbox({ works, index, closeLabel, keysHint, author, onClose, 
           <span className="lightbox__count">
             {index + 1} / {count}
           </span>
+          <ShareButton
+            key={work.slug}
+            url={shareUrl(work.slug)}
+            title={work.title}
+            label={shareLabel}
+            copiedLabel={copiedLabel}
+            copyLabel={copyLabel}
+          />
         </figcaption>
       </figure>
       {count > 1 && (
