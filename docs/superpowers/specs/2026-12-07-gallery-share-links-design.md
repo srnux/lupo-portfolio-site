@@ -42,7 +42,7 @@ Visitors can share a single gallery work as a link. Pasted into a chat app (What
 **React side**
 - On load, `App` reads `?work=<slug>`. If the slug matches a work, it opens the lightbox at that work. An unknown slug is ignored, so the page opens normally.
 - While the lightbox is open, the URL reflects the current work: `?work=<slug>`, updated with `history.replaceState` as the visitor pages through with ← / →. Closing the lightbox removes the parameter.
-- The lightbox gets a share button in the caption. It calls `navigator.share({ title, url })` where that's available (phones), and otherwise copies the URL to the clipboard and briefly shows "Link copied". The label comes in EN and DE, in `COPY`.
+- The lightbox gets a share button in the caption. It calls `navigator.share({ title, url })` where that's available (phones), and otherwise copies the URL to the clipboard and briefly shows "Link copied". If neither is available (non-secure contexts such as `http://192.168.x.x` on a phone), it shows the link in a small pre-selected text field so the button always does something. Labels come in EN and DE, in `COPY`.
 - The shared URL is the work's stub URL (below), not `?work=`, so the preview card shows the thumbnail.
 
 **Build side (Vite plugin, build only)**
@@ -60,4 +60,10 @@ Visitors can share a single gallery work as a link. Pasted into a chat app (What
 - Where the share button sits in the caption and how it looks, consistent with the existing lightbox styling.
 - How long the "Link copied" confirmation shows.
 - Update the README's "Live site" line to https://lupoart.de/ (it still names the github.io address).
-- Verification: build, open a stub locally and confirm it redirects to the right work, and check a generated stub's tags in a preview debugger after deploy.
+
+## Testing on localhost
+
+1. `pnpm dev`: `http://localhost:5181/?work=sorrowful` opens the lightbox on Sorrowful; ← / → update `?work=`; closing removes it; `?work=nonsense` loads normally.
+2. `pnpm build && pnpm preview`: `http://localhost:5181/w/sorrowful.html` redirects to the app with Sorrowful open; `app/dist/w/` holds one `.html` and one small `.jpg` per work; view-source shows `og:` tags pointing at `https://lupoart.de/…`.
+3. Share button: share sheet or clipboard on `localhost`; the link-field fallback on a phone over the LAN.
+4. The real preview card can only be checked after deploy (opengraph.xyz or sending the link to yourself), since chat apps can't reach localhost.
