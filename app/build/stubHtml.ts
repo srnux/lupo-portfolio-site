@@ -12,12 +12,16 @@ const ESCAPES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;"
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ESCAPES[c]);
 
 /**
- * Preview page for one work: Open Graph tags for chat-app link cards (which
- * don't run JavaScript), then an instant redirect into the app at that work.
+ * Preview page for one work: Open Graph tags for chat-app link cards, then a
+ * script redirect into the app at that work. The redirect is deliberately not
+ * a <meta http-equiv="refresh">: some preview crawlers (Facebook's, which
+ * WhatsApp shares) follow meta refreshes and would read the app's tags instead.
+ * Crawlers don't run scripts, so they stay here; visitors without JavaScript
+ * get a plain link.
  */
 export function stubHtml({ slug, title, width, height }: StubInput): string {
   const name = esc(`${title} · Lupo`);
-  const target = esc(`../?work=${encodeURIComponent(slug)}`);
+  const target = `../?work=${encodeURIComponent(slug)}`;
   const meta = (attr: "name" | "property", key: string, value: string) =>
     `    <meta ${attr}="${key}" content="${esc(value)}" />`;
   return [
@@ -37,10 +41,10 @@ export function stubHtml({ slug, title, width, height }: StubInput): string {
     meta("name", "copyright", "© Lupo. All rights reserved."),
     meta("name", "tdm-reservation", "1"),
     meta("name", "robots", "noai, noimageai"),
-    `    <meta http-equiv="refresh" content="0; url=${target}" />`,
+    `    <script>location.replace(${JSON.stringify(target)});</script>`,
     "  </head>",
     "  <body>",
-    `    <a href="${target}">${esc(title)}</a>`,
+    `    <a href="${esc(target)}">${esc(title)}</a>`,
     "  </body>",
     "</html>",
     "",

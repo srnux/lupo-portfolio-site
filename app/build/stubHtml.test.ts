@@ -15,8 +15,11 @@ describe("stubHtml", () => {
     expect(html).toContain("Poseidon&#39;s Storm &amp; &lt;Sea&gt; · Lupo");
     expect(html).not.toContain("<Sea>");
   });
-  it("redirects into the app at the work", () => {
-    expect(html).toContain('http-equiv="refresh" content="0; url=../?work=poseidons-storm"');
+  it("redirects visitors with script only, so preview crawlers stay on the tags", () => {
+    expect(html).toContain('location.replace("../?work=poseidons-storm")');
+    expect(html).not.toContain("http-equiv");
+  });
+  it("links to the work for visitors without JavaScript", () => {
     expect(html).toContain('href="../?work=poseidons-storm"');
   });
   it("keeps the rights tags", () => {
