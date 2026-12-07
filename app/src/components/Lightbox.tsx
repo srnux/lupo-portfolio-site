@@ -5,13 +5,15 @@ type Props = {
   works: Work[];
   index: number;
   closeLabel: string;
+  /** Tooltip on the nav zones, pointing visitors to the arrow keys. */
+  keysHint: string;
   author: string;
   onClose: () => void;
   onIndex: (index: number) => void;
 };
 
 /** Full-screen viewer for a single work. Esc closes, arrow keys step through. */
-export function Lightbox({ works, index, closeLabel, author, onClose, onIndex }: Props) {
+export function Lightbox({ works, index, closeLabel, keysHint, author, onClose, onIndex }: Props) {
   const work = works[index];
   const count = works.length;
   const prev = () => onIndex((index - 1 + count) % count);
@@ -57,7 +59,12 @@ export function Lightbox({ works, index, closeLabel, author, onClose, onIndex }:
               prev();
             }}
           >
-            ‹
+            <span className="lightbox__arrow" aria-hidden="true">
+              ‹
+            </span>
+            <span className="lightbox__hint" aria-hidden="true">
+              {keysHint}
+            </span>
           </button>
           <button
             type="button"
@@ -68,7 +75,12 @@ export function Lightbox({ works, index, closeLabel, author, onClose, onIndex }:
               next();
             }}
           >
-            ›
+            <span className="lightbox__arrow" aria-hidden="true">
+              ›
+            </span>
+            <span className="lightbox__hint" aria-hidden="true">
+              {keysHint}
+            </span>
           </button>
         </>
       )}
