@@ -1,3 +1,5 @@
+import { WORK_DATA, slugOf, type WorkData } from "./works";
+
 export type Lang = "en" | "de";
 
 export const COPY = {
@@ -61,44 +63,13 @@ export const SITE = {
   heroPoster: `${import.meta.env.BASE_URL}images/timeline-1-poster.jpg`,
 };
 
-export type Work = {
+export type Work = Omit<WorkData, "file"> & {
   src: string;
-  title: string;
-  /** Landscape work: spans two grid columns instead of one portrait frame. */
-  wide?: boolean;
-  /** "contain" letterboxes the image inside its frame instead of cropping it. */
-  fit?: "cover" | "contain";
-  /** Frame background behind a letterboxed ("contain") image. */
-  bg?: string;
+  /** Share-link name, from the image filename (see works.ts). */
+  slug: string;
 };
 
 const img = (file: string) => `${import.meta.env.BASE_URL}images/${file}`;
 
-/**
- * Every work in the gallery, in display order.
- * - Move a line up or down to change its position on the site.
- * - A new image goes into public/images and needs a line here to appear.
- */
-export const WORKS: Work[] = [
-  { src: img("bound-by-flesh-26-re.jpg"), title: "Bound by Flesh" },
-  { src: img("david.jpg"), title: "David" },
-  { src: img("death-claims-nike.jpg"), title: "Death claims Nike" },
-  { src: img("hades.jpg"), title: "Hades" },
-  { src: img("wanderer.jpg"), title: "Wanderer", wide: true },
-  { src: img("cavalier-portrait.jpeg"), title: "Cavalier" },
-  { src: img("poseidons-storm.jpg"), title: "Poseidon's Storm" },
-  { src: img("marina-fights-on.jpg"), title: "Marina fights on" },
-  { src: img("another-land.jpg"), title: "Another Land" },
-  { src: img("crimson.jpg"), title: "Crimson" },
-  { src: img("rider-of-the-night-re.jpg"), title: "Rider of the Night" },
-  { src: img("first-trumpet-single-layer.jpg"), title: "The First Trumpet" },
-  { src: img("dragonslayer.jpg"), title: "Dragonslayer" },
-  { src: img("sorrowful.jpg"), title: "Sorrowful" },
-  { src: img("banished-illustration.jpg"), title: "Banished" },
-  { src: img("banished-illustration-cover.jpg"), title: "Banished – Cover" },
-  { src: img("page-1.jpg"), title: "Bonfire" },
-  { src: img("princess-of-autumn.jpg"), title: "Princess of Autumn" },
-  { src: img("the-cleansing.jpg"), title: "The Cleansing" },
-  { src: img("soulstree-concept.jpg"), title: "Soulstree" },
-  { src: img("king-of-pisces.jpg"), title: "King of Pisces" },
-];
+/** Every work in the gallery, in display order. Edit the list in works.ts. */
+export const WORKS: Work[] = WORK_DATA.map(({ file, ...w }) => ({ ...w, src: img(file), slug: slugOf(file) }));
