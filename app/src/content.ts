@@ -85,6 +85,7 @@ export const WORKS: Work[] = [
   { src: img("wanderer.jpg"), title: "Wanderer", wide: true },
   { src: img("cavalier-portrait.jpeg"), title: "Cavalier" },
   { src: img("poseidons-storm.jpg"), title: "Poseidon's Storm" },
+  { src: img("marina-fights-on.jpg"), title: "Marina fights on" },
   { src: img("another-land.jpg"), title: "Another Land" },
   { src: img("crimson.jpg"), title: "Crimson" },
   { src: img("rider-of-the-night-re.jpg"), title: "Rider of the Night" },
