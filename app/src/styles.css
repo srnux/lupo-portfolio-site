@@ -587,6 +587,37 @@ button {
   letter-spacing: 2px;
   color: var(--bone-dim);
 }
+.lightbox figcaption {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.lightbox__share {
+  font-size: 15px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1px;
+  transition: color 200ms, border-color 200ms;
+}
+.lightbox__share:hover,
+.lightbox__share:focus-visible {
+  color: var(--ember);
+  border-color: var(--ember);
+}
+.lightbox__link {
+  flex-basis: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  text-align: center;
+  color: var(--bone);
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  padding: 6px 10px;
+}
 .lightbox__nav,
 .lightbox__close {
   position: absolute;
