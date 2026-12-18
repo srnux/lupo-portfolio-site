@@ -25,6 +25,9 @@ export type WorkData = {
 export const WORK_DATA: WorkData[] = [
   { file: "bound-by-flesh-26-re.jpg", title: "Bound by Flesh" },
   { file: "david.jpg", title: "David" },
+  { file: "good-hunting.jpg", title: "Good Hunting" },
+  { file: "grandmother-tree.jpg", title: "Grandmother Tree" },
+  { file: "the-fiery-ritual.jpg", title: "The Fiery Ritual", wide: true },
   { file: "death-claims-nike.jpg", title: "Death claims Nike" },
   { file: "hades.jpg", title: "Hades" },
   { file: "wanderer.jpg", title: "Wanderer", wide: true },
@@ -42,6 +45,7 @@ export const WORK_DATA: WorkData[] = [
   { file: "page-1.jpg", title: "Bonfire" },
   { file: "princess-of-autumn.jpg", title: "Princess of Autumn" },
   { file: "the-cleansing.jpg", title: "The Cleansing" },
+  { file: "the-climb.jpg", title: "The Climb" },
   { file: "soulstree-concept.jpg", title: "Soulstree" },
   { file: "king-of-pisces.jpg", title: "King of Pisces" },
 ];
